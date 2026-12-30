@@ -22,7 +22,8 @@ COPY public ./public
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/entrypoint.sh /entrypoint.sh
 
-ENV NODE_ENV=production DATABASE_NAME=pedepizza
+# MONGO_URL também fica aqui para os scripts executados com docker exec
+ENV NODE_ENV=production DATABASE_NAME=pedepizza MONGO_URL=mongodb://127.0.0.1:27017
 
 EXPOSE 80
 # /app/data/mongo e /app/data/uploads
