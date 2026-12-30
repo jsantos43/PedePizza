@@ -52,11 +52,40 @@ Este é um projeto de um site de pizzas desenvolvido utilizando HTML, CSS, JavaS
    npm start
    ```
 
-## Contribuição
-Contribuições são bem-vindas! Se você deseja contribuir para este projeto, siga as diretrizes de contribuição. Antes de enviar qualquer alteração, certifique-se de discutir as mudanças que deseja fazer.
+## Docker
+A cada push na `main`, o GitHub Actions publica a imagem `ghcr.io/jsantos43/pedepizza:latest`, com a API, o nginx e o MongoDB juntos.
+
+1. **Gere o `SALT`** (precisa ser um salt do bcrypt):
+   ```bash
+   docker run --rm --entrypoint node ghcr.io/jsantos43/pedepizza -e "console.log(require('bcrypt').genSaltSync(10))"
+   ```
+
+2. **No servidor, copie o [`deploy/compose.yml`](deploy/compose.yml)** para uma pasta e crie um `.env` ao lado dele. As aspas simples são necessárias, pois o `SALT` contém `$`:
+   ```plaintext
+   SALT='salt_gerado_acima'
+   SECRET='segredo_do_jwt'
+   ```
+   Não troque o `SALT` depois: as senhas já cadastradas deixariam de funcionar.
+
+3. **Suba o container** (o mesmo comando atualiza para a imagem mais recente):
+   ```bash
+   docker compose pull && docker compose up -d
+   ```
+   Os dados ficam em `data/mongo` e `data/uploads`, na mesma pasta.
+
+4. **Torne um usuário admin** (depois de criar a conta pelo site):
+   ```bash
+   docker exec -e EMAIL=voce@exemplo.com pedepizza node -e '
+     const m = require("mongoose");
+     m.connect("mongodb://127.0.0.1:27017/" + process.env.DATABASE_NAME).then(async () => {
+       const r = await m.connection.collection("users").updateOne({ email: process.env.EMAIL }, { $set: { admin: true } });
+       console.log(r.matchedCount ? "ok" : "usuário não encontrado");
+       process.exit();
+     });'
+   ```
 
 ## Licença
 Este projeto está licenciado sob a [Licença MIT](LICENSE).
 
 ## Autor
-João Pedro Tomaz dos Santos - [JoaoSantos2007](https://github.com/JoaoSantos2007)
+João Pedro Tomaz dos Santos - [jsantos43](https://github.com/jsantos43)

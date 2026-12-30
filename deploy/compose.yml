@@ -1,0 +1,10 @@
+services:
+  pedepizza:
+    image: ghcr.io/jsantos43/pedepizza:latest
+    container_name: pedepizza
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    env_file: .env # SALT e SECRET
+    volumes:
+      - ./data:/app/data # data/mongo e data/uploads

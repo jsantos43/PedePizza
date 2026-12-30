@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!server.js
+!src
+!public
+!deploy/nginx.conf
+!deploy/entrypoint.sh
