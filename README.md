@@ -24,7 +24,7 @@ Este é um projeto de um site de pizzas desenvolvido utilizando HTML, CSS, JavaS
 ## Instalação
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/JoaoSantos2007/PedePizza.git
+   git clone https://github.com/jsantos43/PedePizza.git
    ```
 
 2. **Instale as dependências:**
